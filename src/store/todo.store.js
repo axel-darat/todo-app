@@ -17,13 +17,21 @@ const state = {
     filter: Filters.All,
 }
 
-const loadStore = () => {
-    throw new Error('No implementado');
+const initStore = () => {
+    loadStore();
+    console.log('InitStore 🥑');
 }
 
-const initStore = () => {
-    console.log(state);
-    console.log('InitStore 🥑');
+const loadStore = () => {
+    if(localStorage.getItem('state')) return;
+
+    const {todos = [], filter = Filters.All} = (JSON.parse(localStorage.getItem('state')));
+    state.todos = todos;
+    state.filter = filter;
+}
+
+const saveStateLocalStorage = () => {
+    localStorage.setItem('state', JSON.stringify(state));
 }
 
 const getTodos = (filter = Filters.All) => {
@@ -46,6 +54,8 @@ const getTodos = (filter = Filters.All) => {
 const addTodo = (description) => {
     if (!description) throw new Error('Description is required');
     state.todos.push(new Todo(description));
+
+    saveStateLocalStorage();
 }
 
 /**
@@ -59,14 +69,18 @@ const toggleTodo = (todoId) => {
         }
         return todo;
     });
+
+    saveStateLocalStorage();
 }
 
 const deleteTodo = (todoId) => {
     state.todos = state.todos.filter(todo => todo.id !== todoId);
+    saveStateLocalStorage();
 }
 
 const deleteCompleted = () => {
     state.todos = state.todos.filter(todo => todo.done);
+    saveStateLocalStorage();
 }
 
 /**
@@ -75,6 +89,7 @@ const deleteCompleted = () => {
  */
 const setFilter = (newFilter = Filters.All) => {
     state.filter = newFilter;
+    saveStateLocalStorage();
 }
 
 const getCurrentFilter = () => {
