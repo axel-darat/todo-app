@@ -2,8 +2,9 @@ import todoStore from '../store/todo.store';
 import html from './app.html?raw';
 import { renderTodos } from './use-cases';
 
-const ElementId = {
- TodoList: '.todo-list',
+const ElementIDs = {
+    TodoList: '.todo-list',
+    NewTodoInput: '#new-todo-input',
 }
 
 /**
@@ -15,7 +16,7 @@ export const App = (elementId) => {
 
     const displayTodos = () => {
         const todos = todoStore.getTodos(todoStore.getCurrentFilter());
-        renderTodos(ElementId.TodoList, todos);
+        renderTodos(ElementIDs.TodoList, todos);
     }
 
     // Cuando la función App() se llama
@@ -25,5 +26,12 @@ export const App = (elementId) => {
         document.querySelector(elementId).append(app);
         displayTodos();
     })();
-    
+
+    // Referencias HTML
+    const newDescriptionInput = document.querySelector(ElementIDs.NewTodoInput);
+
+    // Listeners
+    newDescriptionInput.addEventListener('keyup', (event) => {
+        console.log(event);
+    });
 }
