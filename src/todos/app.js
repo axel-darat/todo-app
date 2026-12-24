@@ -29,9 +29,31 @@ export const App = (elementId) => {
 
     // Referencias HTML
     const newDescriptionInput = document.querySelector(ElementIDs.NewTodoInput);
+    const todoListUL = document.querySelector(ElementIDs.TodoList);
 
     // Listeners
     newDescriptionInput.addEventListener('keyup', (event) => {
-        console.log(event);
+        // keyCode 13 es el valor del "Enter" presionado
+        if (event.keyCode !== 13) return;
+        if (event.target.value.trim().length === 0) return;
+
+        todoStore.addTodo(event.target.value);
+        displayTodos();
+        event.target.value = '';
     });
+
+    todoListUL.addEventListener('click', (event) => {
+        const element = event.target.closest('[data-id]');
+        if (!element) return;
+
+        if (event.target.closest('.destroy')) {
+            todoStore.deleteTodo(element.getAttribute('data-id'));
+            displayTodos();
+            return;
+        }
+
+        todoStore.toggleTodo(element.getAttribute('data-id'));
+        displayTodos();
+    })
+    
 }
